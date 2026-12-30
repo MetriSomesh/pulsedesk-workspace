@@ -1,0 +1,23 @@
+{
+  "name": "pulsedesk-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local-first productivity workspace combining Kanban board, live Markdown notes, Pomodoro focus timer, and habit & time analytics — works offline on macOS and Windows.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types src/tests/sanity.ts"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^6.2.0"
+  }
+}

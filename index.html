@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PulseDesk — Local-First Workspace</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong>PulseDesk</strong>
+            <small>Local-First</small>
+          </div>
+        </div>
+
+        <button type="button" class="cmd-trigger" id="btn-cmd" aria-label="Open command palette">
+          <span class="cmd-left" id="cmd-icon-label">Quick Jump</span>
+          <kbd id="cmd-kbd">⌘K</kbd>
+        </button>
+
+        <nav class="side-nav" aria-label="Primary views">
+          <button type="button" class="nav-btn" data-view="kanban" aria-current="page"></button>
+          <button type="button" class="nav-btn" data-view="notes"></button>
+          <button type="button" class="nav-btn" data-view="focus"></button>
+          <button type="button" class="nav-btn" data-view="analytics"></button>
+        </nav>
+
+        <div class="side-timer-pill" id="side-timer-pill" hidden>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <strong id="side-timer-clock">25:00</strong>
+          <button type="button" id="side-timer-toggle" aria-label="Pause or resume timer">Pause</button>
+        </div>
+
+        <div class="side-footer">
+          <button type="button" class="side-util" id="btn-theme" title="Toggle light/dark theme"></button>
+          <button type="button" class="side-util" id="btn-export-json" title="Export workspace JSON backup"></button>
+          <button type="button" class="side-util" id="btn-import-json" title="Import workspace JSON backup"></button>
+        </div>
+      </aside>
+
+      <main class="main-stage">
+        <section id="view-kanban" class="view-pane"></section>
+        <section id="view-notes" class="view-pane" hidden></section>
+        <section id="view-focus" class="view-pane" hidden></section>
+        <section id="view-analytics" class="view-pane" hidden></section>
+      </main>
+    </div>
+
+    <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+
+    <p id="live-status" role="status" class="sr-only"></p>
+    <div id="toast" class="toast" aria-hidden="true"></div>
+
+    <!-- Task Create / Edit Modal -->
+    <dialog id="task-dialog" closedby="any" aria-labelledby="task-dialog-title">
+      <form id="task-form" class="dialog-inner">
+        <div class="dialog-header">
+          <h1 id="task-dialog-title">New Task</h1>
+          <button type="button" class="btn-ghost" id="tf-cancel">Cancel</button>
+        </div>
+        <div class="form-stack">
+          <label>Title
+            <input type="text" id="tf-title" required placeholder="What needs to happen?" />
+          </label>
+          <label>Notes / Details
+            <textarea id="tf-desc" rows="3" placeholder="Acceptance criteria, links, or context…"></textarea>
+          </label>
+          <div class="form-cols">
+            <label>Column
+              <select id="tf-col">
+                <option value="backlog">Backlog</option>
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <label>Priority
+              <select id="tf-prio">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-cols">
+            <label>Due Date
+              <input type="date" id="tf-due" />
+            </label>
+            <label>Estimate (min)
+              <input type="number" id="tf-est" min="5" max="480" step="5" value="30" />
+            </label>
+          </div>
+          <label>Tags (comma separated)
+            <input type="text" id="tf-tags" placeholder="Engineering, Design, Docs" />
+          </label>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn-danger-ghost" id="tf-delete" hidden>Delete</button>
+          <button type="submit" class="btn-primary">Save Task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Command Palette (Cmd+K / Ctrl+K) -->
+    <dialog id="cmd-dialog" closedby="any" aria-label="Command palette">
+      <div class="cmd-shell">
+        <input type="search" id="cmd-input" placeholder="Jump to view, task, note, or action…" autocomplete="off" aria-label="Command search" />
+        <div id="cmd-results" class="cmd-results"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

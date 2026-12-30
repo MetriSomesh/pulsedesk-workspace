@@ -1,0 +1,25 @@
+const s = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+
+export const ICONS = {
+  kanban: `<svg viewBox="0 0 24 24" ${s}><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="16" y="4" width="5" height="13" rx="1.5"/></svg>`,
+  notes: `<svg viewBox="0 0 24 24" ${s}><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>`,
+  focus: `<svg viewBox="0 0 24 24" ${s}><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg>`,
+  analytics: `<svg viewBox="0 0 24 24" ${s}><path d="M4 19h16"/><path d="M7 15v-4M12 15V7M17 15v-7"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" ${s}><path d="M12 5v14M5 12h14"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" ${s}><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" ${s}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" ${s}><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>`,
+  download: `<svg viewBox="0 0 24 24" ${s}><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>`,
+  upload: `<svg viewBox="0 0 24 24" ${s}><path d="M12 15V3M7 8l5-5 5 5M5 20h14"/></svg>`,
+  play: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8l12 7.2-12 7.2z"/></svg>`,
+  pause: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>`,
+  reset: `<svg viewBox="0 0 24 24" ${s}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" ${s}><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" ${s}><path d="M12 17v5M9 4h6l1 7 3 3H5l3-3z"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" ${s}><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  flame: `<svg viewBox="0 0 24 24" ${s}><path d="M12 22c4.4 0 7-3.1 7-7 0-3.3-2.1-5.8-3.8-7.4-.5 2-1.8 3.2-3.2 3.2 0-3.6-1.8-6.4-4-8.8C7.6 5.4 5 8.5 5 15c0 3.9 2.6 7 7 7z"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" ${s}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  command: `<svg viewBox="0 0 24 24" ${s}><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+  edit: `<svg viewBox="0 0 24 24" ${s}><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
+  volume: `<svg viewBox="0 0 24 24" ${s}><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.9 9.9 0 0 1 0 14"/></svg>`,
+};
